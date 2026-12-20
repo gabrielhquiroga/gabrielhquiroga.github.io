@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidad — rclone (uso personal)</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; max-width: 780px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; line-height: 1.65; }
+  h1 { font-size: 1.8rem; margin-bottom: .25rem; }
+  h2 { font-size: 1.15rem; margin-top: 2rem; }
+  .meta { opacity: .7; font-size: .95rem; }
+  code { font-size: .95em; }
+  footer { margin-top: 3rem; font-size: .9rem; opacity: .75; }
+</style>
+</head>
+<body>
+<h1>Política de privacidad — aplicación «rclone» (uso personal)</h1>
+<p class="meta">Última actualización: 19 de diciembre de 2026</p>
+
+<p>Esta página describe cómo la aplicación OAuth denominada <strong>rclone</strong> (cliente de escritorio de código abierto, proyecto <code>rclone-gabriel-518300</code> de Google Cloud) accede y utiliza los datos de la Cuenta de Google de su único usuario, Gabriel Hernán Quiroga (<a href="mailto:gabrielunm@gmail.com">gabrielunm@gmail.com</a>). La aplicación es de uso estrictamente personal.</p>
+
+<h2>1. Datos de Google a los que accede</h2>
+<p>La aplicación solicita el permiso <code>https://www.googleapis.com/auth/drive</code>, que permite ver, crear, editar y borrar los archivos de Google Drive del propio usuario. No se solicita acceso a Gmail, Contactos, Calendario, Fotos ni a ningún otro servicio de Google.</p>
+
+<h2>2. Cómo se usan los datos</h2>
+<p>Los archivos de Google Drive se usan únicamente para que el usuario pueda acceder a su propio Drive desde su computadora personal (montar el Drive como una unidad local y sincronizar carpetas). El acceso se realiza directamente entre el equipo del usuario y las API de Google.</p>
+
+<h2>3. Almacenamiento y seguridad</h2>
+<p>El token de autorización de OAuth se guarda localmente, en el archivo de configuración de rclone dentro del equipo del usuario. No hay servidores propios del desarrollador: ningún dato de Google se envía a servidores nuestros ni de terceros, salvo la transmisión directa a las API de Google necesaria para el funcionamiento del cliente.</p>
+
+<h2>4. Transferencia a terceros y uso limitado</h2>
+<p>No se venden, alquilan ni comparten datos de usuarios de Google con terceros. La aplicación no utiliza la información recibida de las API de Google para publicidad, perfilado ni ningún otro fin distinto del descrito. El uso de la información recibida de las API de Google se ajusta a la <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de datos de usuario de los servicios de las API de Google</a>, incluidos sus requisitos de uso limitado (<em>Limited Use</em>).</p>
+
+<h2>5. Conservación y eliminación</h2>
+<p>El token puede eliminarse en cualquier momento revocando el acceso de la aplicación desde <a href="https://myaccount.google.com/permissions">Cuenta de Google → Seguridad → Aplicaciones de terceros con acceso a la cuenta</a> y borrando el archivo de configuración local de rclone.</p>
+
+<h2>6. Contacto</h2>
+<p>Para cualquier consulta sobre esta política: <a href="mailto:gabrielunm@gmail.com">gabrielunm@gmail.com</a>.</p>
+
+<footer>
+  <p>rclone es un proyecto de código abierto (MIT) — <a href="https://rclone.org/">rclone.org</a>. Esta aplicación OAuth es una configuración personal e independiente del proyecto rclone.</p>
+</footer>
+</body>
+</html>
