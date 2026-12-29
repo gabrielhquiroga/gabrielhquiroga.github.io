@@ -609,3 +609,104 @@ footer {
     animation: none;
   }
 }
+/* ==========================================================================
+   Hero diorama (scroll-world engine) — Fase 2
+   El motor inyecta su CSS en @layer sw; estas reglas (sin capa) ganan.
+   ========================================================================== */
+
+/* Tokens del diorama: siguen el tema claro/oscuro del sitio */
+#world {
+  --sw-bg: var(--bg);
+  --sw-ink: var(--text);
+  --sw-ink-soft: var(--muted);
+  --sw-accent: var(--accent);
+  --sw-font-display: 'Manrope', system-ui, -apple-system, sans-serif;
+  --sw-font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+}
+
+/* Con el diorama montado, el hero estático queda como fallback accesible (sr-only) */
+.diorama-on .hero { padding: 0; }
+.diorama-on .hero-fallback {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Marca: píldora glass para que no se funda con la escena */
+#world .sw-topbar { padding: clamp(12px, 2vw, 20px) clamp(16px, 4vw, 44px); }
+#world .sw-brand {
+  padding: 6px 14px 6px 8px;
+  border-radius: 999px;
+  color: #0f172a;
+  background: rgba(248, 250, 252, 0.84);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+}
+#world .sw-brand__mark { width: 20px; height: 24px; }
+#world .sw-brand__name { font-size: 1rem; letter-spacing: -0.01em; }
+
+/* Dots y rótulos sobre el video: glass claro, legible en cualquier escena y tema */
+#world .sw-route { right: clamp(8px, 2vw, 24px); }
+#world .sw-route::before { background: rgba(255, 255, 255, 0.45); opacity: 1; }
+#world .sw-route__dot i { background: rgba(255, 255, 255, 0.6); box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.18); }
+#world .sw-route__dot:hover i,
+#world .sw-route__dot.is-active i { background: #ffffff; }
+#world .sw-route__dot.is-active i { box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.22), 0 0 0 2px rgba(15, 23, 42, 0.18); }
+#world .sw-route__label {
+  color: #0f172a;
+  background: rgba(248, 250, 252, 0.92);
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+/* Hint: píldora glass, legible sobre cualquier fondo */
+#world .sw-hint {
+  color: #0f172a;
+  background: rgba(248, 250, 252, 0.8);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  padding: 8px 14px 10px;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+#world .sw-hint i { border-color: rgba(15, 23, 42, 0.35); }
+
+/* CTA y tags en tema oscuro */
+[data-theme="dark"] #world .sw-btn--primary { background: var(--accent); color: #0f172a; }
+[data-theme="dark"] #world .sw-btn--ghost { color: var(--text); border-color: color-mix(in srgb, var(--text) 35%, transparent); }
+[data-theme="dark"] #world .sw-copy__tags li {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+/* Terminado el scrub, el diorama fijo se desvanece y la página sigue */
+#world .sw-sky,
+#world .sw-scrollbar,
+#world .sw-topbar,
+#world .sw-stage,
+#world .sw-copylayer,
+#world .sw-route,
+#world .sw-hint { transition: opacity 350ms var(--ease); }
+#world.sw-released .sw-sky,
+#world.sw-released .sw-scrollbar,
+#world.sw-released .sw-topbar,
+#world.sw-released .sw-stage,
+#world.sw-released .sw-copylayer,
+#world.sw-released .sw-route,
+#world.sw-released .sw-hint {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+@media (max-width: 860px) {
+  #world .sw-hint { display: none; }
+}

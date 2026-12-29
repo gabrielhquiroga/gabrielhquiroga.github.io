@@ -51,15 +51,16 @@
   </div>
 
   <main>
-    <!-- Hero -->
-    <header class="hero">
-      <div class="container">
+    <!-- Hero: diorama (scroll-world). El fallback estático queda como contenido base / sin JS. -->
+    <header class="hero" id="hero">
+      <div class="container hero-fallback">
         <h1 class="hero-title" data-i18n="hero-title">Datos como vienen.<br>Datos <em class="typewriter" data-text="donde tienen que estar"></em>.</h1>
         <p class="hero-tagline">
           <span data-i18n="hero-line1">Transformar datos desordenados en información útil: de eso se trata mi trabajo. TXT, PDFs, sistemas, planillas — el formato no importa.</span>
           <strong data-i18n="hero-line2">Solo o con una red de profesionales según el proyecto. Para equipos que necesitan soluciones reales, no herramientas que se quedan a medio camino.</strong>
         </p>
       </div>
+      <div id="world"></div>
     </header>
 
     <div class="rule" role="presentation"></div>
@@ -361,5 +362,7 @@
 
   <script src="src/i18n.js"></script>
   <script src="script.js"></script>
+  <script src="scrub-engine.js"></script>
+  <script src="diorama.js"></script>
 </body>
 </html>
