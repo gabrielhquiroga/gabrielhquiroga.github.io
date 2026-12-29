@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -58,6 +57,9 @@
       .cv-header .subtitle { font-size: 9pt; }
       .cv-header .contact-row { margin-top: 4pt; font-size: 8pt; gap: 4pt 14pt; }
       .cv-header .contact-row svg { width: 9pt; height: 9pt; }
+      .cv-header .contact-row a { color: inherit; }
+      .cv-exp-header h3 .cv-exp-link { color: #000; }
+      .cv-exp-link svg { display: none; }
 
       .cv-section { margin-bottom: 5pt; }
       .cv-section h2 { font-size: 8.5pt; margin-bottom: 2pt; letter-spacing: 0.04em; }
@@ -186,15 +188,27 @@
       color: var(--text-soft);
     }
 
-    .cv-header .contact-row span {
+    .cv-header .contact-row span,
+    .cv-header .contact-row a {
       display: inline-flex;
       align-items: center;
       gap: 4px;
     }
 
+    .cv-header .contact-row a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .cv-header .contact-row a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
     .cv-header .contact-row svg {
       width: 14px;
       height: 14px;
+      flex-shrink: 0;
     }
 
     /* --- Sections --- */
@@ -249,6 +263,31 @@
     .cv-exp-header h3 {
       font-size: 0.92rem;
       font-weight: 600;
+    }
+
+    .cv-exp-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .cv-exp-link:hover {
+      text-decoration: underline;
+    }
+
+    .cv-exp-link svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      opacity: 0.6;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
     .cv-exp-date {
@@ -396,11 +435,12 @@
       <h1>Gabriel H. Quiroga</h1>
       <p class="subtitle" data-i18n="cv-subtitle">Transformo datos en información útil. Automatización, integración y soluciones a medida.</p>
       <div class="contact-row">
-        <span><i data-lucide="mail"></i> Gabrielunm@gmail.com</span>
-        <span><i data-lucide="phone"></i> 011 6589 8065</span>
-        <span><i data-lucide="map-pin"></i> Moreno, Buenos Aires, Argentina</span>
-        <span><i data-lucide="linkedin"></i> linkedin.com/in/gabrielhq</span>
-        <a href="https://github.com/gabrielhquiroga" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:4px;"><i data-lucide="github"></i> github.com/gabrielhquiroga</a>
+        <a href="mailto:gabrielunm@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> gabrielunm@gmail.com</a>
+        <a href="tel:+5491165898065"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 011 6589 8065</a>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> Moreno, Buenos Aires, Argentina</span>
+        <a href="https://www.linkedin.com/in/gabrielhq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg> linkedin.com/in/gabrielhq</a>
+        <a href="https://github.com/gabrielhquiroga" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg> github.com/gabrielhquiroga</a>
+        <a href="https://gabrielhquiroga.github.io/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> gabrielhquiroga.github.io</a>
       </div>
     </header>
 
@@ -413,7 +453,7 @@
         <!-- Profile -->
         <section class="cv-section">
           <h2 data-i18n="cv-profile-title">Perfil Profesional</h2>
-          <p class="cv-profile" data-i18n="cv-profile">Estudiante de Contador Público con sólidas habilidades en programación, Inteligencia Artificial y automatización de procesos (RPA). Busco optimizar la eficiencia y precisión de los procesos financieros, administrativos y de auditoría mediante el análisis de datos y el desarrollo de soluciones tecnológicas a medida.</p>
+          <p class="cv-profile" data-i18n="cv-profile">Estudiante de Contador Público con experiencia en programación, automatización de procesos y análisis de datos. Trabajo con estudios contables, startups, municipios y PyMEs transformando datos desordenados en información útil — ya sea integrando sistemas, automatizando tareas diarias o construyendo herramientas a medida. Entiendo el proceso de negocio y sé cómo llevarlo a código.</p>
         </section>
 
         <!-- Experience -->
@@ -422,7 +462,7 @@
 
           <div class="cv-exp-item">
             <div class="cv-exp-header">
-              <h3><a href="https://agentia.ar" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">Agentia</a></h3>
+              <h3><a class="cv-exp-link" href="https://agentia.ar" target="_blank" rel="noopener"><span data-i18n="cv-exp-1-company">Agentia</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></h3>
               <span class="cv-exp-date" data-i18n="cv-exp-1-date">Sept. 2024 — Actualidad</span>
             </div>
             <p class="cv-exp-role" data-i18n="cv-exp-1-role">Programador y Auditor Externo</p>
@@ -437,7 +477,7 @@
 
           <div class="cv-exp-item">
             <div class="cv-exp-header">
-              <h3><a href="https://www.hurlingham.gob.ar" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">Municipalidad de Hurlingham — Dir. Gral. de Ingresos Públicos</a></h3>
+              <h3><a class="cv-exp-link" href="https://www.hurlingham.gob.ar" target="_blank" rel="noopener"><span data-i18n="cv-exp-2-company">Municipalidad de Hurlingham — Dir. Gral. de Ingresos Públicos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></h3>
               <span class="cv-exp-date" data-i18n="cv-exp-2-date">Jun. 2022 — Actualidad</span>
             </div>
             <p class="cv-exp-role" data-i18n="cv-exp-2-role">Empleado Administrativo</p>
@@ -457,7 +497,7 @@
 
           <div class="cv-exp-item">
             <div class="cv-exp-header">
-              <h3><a href="https://www.unm.edu.ar/el-centro-de-telemedicina-covid-19-de-la-unm-cumple-un-ano/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">CETEC-19 — Universidad Nacional de Moreno</a></h3>
+              <h3><a class="cv-exp-link" href="https://www.unm.edu.ar/el-centro-de-telemedicina-covid-19-de-la-unm-cumple-un-ano/" target="_blank" rel="noopener"><span data-i18n="cv-exp-3-company">CETEC-19 — Universidad Nacional de Moreno</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></h3>
               <span class="cv-exp-date" data-i18n="cv-exp-3-date">2020 — 2021</span>
             </div>
             <p class="cv-exp-role" data-i18n="cv-exp-3-role">Data Entry &amp; Soporte</p>
@@ -477,7 +517,7 @@
             <div class="cv-skill-group"><strong data-i18n="cv-sk-dev">Desarrollo &amp; Backend:</strong> <span data-i18n="cv-sk-dev-list">Python, JavaScript, SQL, Node.js, React + Vite, Django, FastAPI, Streamlit.</span></div>
             <div class="cv-skill-group"><strong data-i18n="cv-sk-data">Datos &amp; BI:</strong> <span data-i18n="cv-sk-data-list">Excel Avanzado, Power Query, Pandas, NumPy, Tableau Desktop, Looker Studio, Google Apps Script.</span></div>
             <div class="cv-skill-group"><strong data-i18n="cv-sk-auto">Automatización &amp; Cloud:</strong> <span data-i18n="cv-sk-auto-list">Playwright, Selenium, Docker, Coolify, Azure (App Service, Static Web Apps, SQL, OCR).</span></div>
-            <div class="cv-skill-group"><strong data-i18n="cv-sk-ai">IA &amp; LLMs:</strong> <span data-i18n="cv-sk-ai-list">Integración de APIs (Gemini, OpenAI), inferencia de modelos locales (Ollama, llama.cpp), metodologías Vibe Coding / SSD.</span></div>
+            <div class="cv-skill-group"><strong data-i18n="cv-sk-ai">IA &amp; LLMs:</strong> <span data-i18n="cv-sk-ai-list">Integración de APIs (Gemini, OpenAI), inferencia de modelos locales (Ollama, llama.cpp), metodologías SDD (Spec-Driven Development).</span></div>
             <div class="cv-skill-group"><strong data-i18n="cv-sk-db">Bases de Datos:</strong> <span data-i18n="cv-sk-db-list">Oracle SQL, PostgreSQL, Azure SQL Database, SQLite.</span></div>
           </section>
 
@@ -520,8 +560,8 @@
 
     <!-- Actions -->
     <div class="cv-actions no-print">
-      <a href="index.html" class="cv-btn cv-btn-outline"><i data-lucide="arrow-left"></i> <span data-i18n="cv-back">Volver al portafolio</span></a>
-      <button class="cv-btn" onclick="window.print()"><i data-lucide="printer"></i> <span data-i18n="cv-print">Imprimir / Guardar PDF</span></button>
+      <a href="index.html" class="cv-btn cv-btn-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> <span data-i18n="cv-back">Volver al portafolio</span></a>
+      <button class="cv-btn" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg> <span data-i18n="cv-print">Imprimir / Guardar PDF</span></button>
     </div>
 
   </div>
@@ -553,6 +593,7 @@
         'cv-sk-db': 'Bases de Datos:',
         'cv-sk-db-list': 'Oracle SQL, PostgreSQL, Azure SQL Database, SQLite.',
         'cv-exp-title': 'Experiencia Laboral',
+        'cv-exp-1-company': 'Agentia',
         'cv-exp-1-date': 'Sept. 2024 — Actualidad',
         'cv-exp-1-role': 'Programador y Auditor Externo',
         'cv-exp-1-a': 'Automatización de procesos contables, extracción de datos (RPA) y clasificación de transacciones mediante ML, IA e Inferencia estadística.',
@@ -569,7 +610,7 @@
         'cv-exp-2-date3': 'Sept. 2024 — Actualidad',
         'cv-exp-2-continuity': 'Continuidad de las mismas funciones bajo modalidad contractual externa y trabajo remoto.',
         'cv-exp-2-date2': 'Jun. 2022 — Sept. 2024',
-        'cv-exp-3-company': 'CETEC-19 (Universidad Nacional de Moreno)',
+        'cv-exp-3-company': 'CETEC-19 — Universidad Nacional de Moreno',
         'cv-exp-3-date': '2020 — 2021',
         'cv-exp-3-role': 'Data Entry & Soporte',
         'cv-exp-3-desc': 'Registro y análisis de asistencia en Excel para el sistema de seguimiento de contactos estrechos.',
@@ -578,7 +619,7 @@
         'cv-method-1': 'Tests antes del código. Cobertura y regresión automatizadas.',
         'cv-method-2-label': 'SDD:',
         'cv-method-2': 'Especificación clara antes de implementar. Sin ambigüedades.',
-        'cv-method-3-label': 'SOLID &amp; Clean Architecture:',
+        'cv-method-3-label': 'SOLID & Clean Architecture:',
         'cv-method-3': 'Código extensible. El dominio no depende del framework.',
         'cv-method-4-label': 'KISS:',
         'cv-method-4': 'La solución más simple al problema real. Sin sobre-ingeniería.',
@@ -614,6 +655,7 @@
         'cv-sk-db': 'Databases:',
         'cv-sk-db-list': 'Oracle SQL, PostgreSQL, Azure SQL Database, SQLite.',
         'cv-exp-title': 'Work Experience',
+        'cv-exp-1-company': 'Agentia',
         'cv-exp-1-date': 'Sep. 2024 — Present',
         'cv-exp-1-role': 'Programmer & External Auditor',
         'cv-exp-1-a': 'Automation of accounting processes, data extraction (RPA), and transaction classification using ML, AI, and statistical inference.',
@@ -639,7 +681,7 @@
         'cv-method-1': 'Tests before code. Automated coverage and regression.',
         'cv-method-2-label': 'SDD:',
         'cv-method-2': 'Clear specification before implementation. No ambiguity.',
-        'cv-method-3-label': 'SOLID &amp; Clean Architecture:',
+        'cv-method-3-label': 'SOLID & Clean Architecture:',
         'cv-method-3': 'Extensible code. Domain logic decoupled from the framework.',
         'cv-method-4-label': 'KISS:',
         'cv-method-4': 'The simplest solution to the real problem. No over-engineering.',
@@ -664,19 +706,14 @@
       document.querySelectorAll('[data-i18n]').forEach(function (el) {
         var key = el.getAttribute('data-i18n');
         if (translations[lang] && translations[lang][key] !== undefined) {
-          if (!el.querySelector('*')) {
-            el.innerHTML = translations[lang][key];
-          }
+          el.textContent = translations[lang][key];
         }
       });
       var toggle = document.getElementById('lang-toggle');
       if (toggle) toggle.textContent = translations[lang]['lang-toggle'];
-      if (typeof lucide !== 'undefined') lucide.createIcons();
     }
 
     document.addEventListener('DOMContentLoaded', function () {
-      if (typeof lucide !== 'undefined') lucide.createIcons();
-
       var ls = store();
       var saved = ls ? ls.getItem('lang') : null;
       var lang;
