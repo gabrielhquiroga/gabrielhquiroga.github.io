@@ -422,6 +422,12 @@
       border-color: var(--accent);
       transform: scale(1.05);
     }
+
+    @media print {
+      .cv-col-side > .cv-edu-avail-row:last-child .cv-section { margin-bottom: 0; }
+      .cv-col-side p[data-i18n="cv-avail-note"] { margin-top: 0 !important; }
+      .cv-edu-avail-row:last-of-type .cv-edu-item:last-child { margin-bottom: 0; }
+    }
   </style>
 </head>
 <body>
@@ -453,7 +459,7 @@
         <!-- Profile -->
         <section class="cv-section">
           <h2 data-i18n="cv-profile-title">Perfil Profesional</h2>
-          <p class="cv-profile" data-i18n="cv-profile">Estudiante de Contador Público con experiencia en programación, automatización de procesos y análisis de datos. Trabajo con estudios contables, startups, municipios y PyMEs transformando datos desordenados en información útil — ya sea integrando sistemas, automatizando tareas diarias o construyendo herramientas a medida. Entiendo el proceso de negocio y sé cómo llevarlo a código.</p>
+          <p class="cv-profile" data-i18n="cv-profile">Estudiante avanzado de Contador Público, con experiencia en gestión tributaria municipal desde 2022 y en automatización contable-fiscal, auditoría y desarrollo con IA desde 2024. Trabajo con estudios contables, startups, municipios y PyMEs: integro sistemas, automatizo tareas y construyo herramientas a medida. Entiendo el proceso de negocio y sé cómo llevarlo a código.</p>
         </section>
 
         <!-- Experience -->
@@ -462,15 +468,16 @@
 
           <div class="cv-exp-item">
             <div class="cv-exp-header">
-              <h3><a class="cv-exp-link" href="https://agentia.ar" target="_blank" rel="noopener"><span data-i18n="cv-exp-1-company">Agentia</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></h3>
+              <h3><a class="cv-exp-link" href="https://agentia.ar" target="_blank" rel="noopener"><span data-i18n="cv-exp-1-company">AgentIA</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></h3>
               <span class="cv-exp-date" data-i18n="cv-exp-1-date">Sept. 2024 — Actualidad</span>
             </div>
-            <p class="cv-exp-role" data-i18n="cv-exp-1-role">Programador y Auditor Externo</p>
+            <p class="cv-exp-role" data-i18n="cv-exp-1-role">Programador &amp; Asistente de Auditoría</p>
             <div class="cv-exp-desc">
               <ul class="cv-exp-list">
-                <li data-i18n="cv-exp-1-a">Automatización de procesos contables, extracción de datos (RPA) y clasificación de transacciones mediante ML, IA e Inferencia estadística.</li>
-                <li data-i18n="cv-exp-1-b">Desarrollo e implementación de herramientas con IA para la optimización integral de auditorías externas.</li>
-                <li data-i18n="cv-exp-1-c">Creación de soluciones eficientes que fusionan contabilidad y desarrollo de software para la gestión financiera.</li>
+                <li data-i18n="cv-exp-1-a">Automatización contable-fiscal con bots RPA contra ARCA (DDJJ, VEP, SIFERE, padrones) y pipelines de conciliación.</li>
+                <li data-i18n="cv-exp-1-b">Desarrollo de plataformas con SDD e IA: frontend Vite + React, backend FastAPI + SQLAlchemy + Pydantic, con SOLID y KISS.</li>
+                <li data-i18n="cv-exp-1-c">Extracción y clasificación de extractos bancarios y facturas; exportación de asientos a Onvio, Finnegans y Bejerman.</li>
+                <li data-i18n="cv-exp-1-d">Asistencia en auditorías externas: revisión de estados contables, ajuste por inflación, conciliaciones y cruce de datos con Audit Data Analytics (ADA).</li>
               </ul>
             </div>
           </div>
@@ -492,7 +499,12 @@
             </div>
             <p class="cv-exp-role" data-i18n="cv-exp-2-role2" style="margin-top:8px">Consultor Externo ERP y Datos</p>
             <p class="cv-exp-date" data-i18n="cv-exp-2-date3" style="color:var(--text-soft);font-size:0.78rem;margin-bottom:4px">Sept. 2024 — Actualidad</p>
-            <p class="cv-exp-desc" data-i18n="cv-exp-2-continuity" style="font-size:0.82rem">Continuidad de las mismas funciones bajo modalidad contractual externa y trabajo remoto.</p>
+            <div class="cv-exp-desc">
+              <ul class="cv-exp-list">
+                <li data-i18n="cv-exp-2-e">Análisis de datos tributarios con SQL sobre Oracle (RAFAM) y Python: cruce con ARCA, ARBA, bancos y Mercado Pago.</li>
+                <li data-i18n="cv-exp-2-f">Informes y planillas para control de gestión: tasas municipales, fiscalización, planes de pago y cuenta corriente.</li>
+              </ul>
+            </div>
           </div>
 
           <div class="cv-exp-item">
@@ -501,7 +513,7 @@
               <span class="cv-exp-date" data-i18n="cv-exp-3-date">2020 — 2021</span>
             </div>
             <p class="cv-exp-role" data-i18n="cv-exp-3-role">Data Entry &amp; Soporte</p>
-            <p class="cv-exp-desc" data-i18n="cv-exp-3-desc">Registro y análisis de asistencia en Excel para el sistema de seguimiento de contactos estrechos.</p>
+            <p class="cv-exp-desc" data-i18n="cv-exp-3-desc">Desarrollo del sistema de seguimiento en Google Sheets + Apps Script (JS): 12 planillas, buscador por DNI y certificados.</p>
           </div>
         </section>
 
@@ -514,11 +526,11 @@
         <div class="cv-edu-avail-row">
           <section class="cv-section">
             <h2 data-i18n="cv-skills-title">Habilidades Técnicas</h2>
-            <div class="cv-skill-group"><strong data-i18n="cv-sk-dev">Desarrollo &amp; Backend:</strong> <span data-i18n="cv-sk-dev-list">Python, JavaScript, SQL, Node.js, React + Vite, Django, FastAPI, Streamlit.</span></div>
-            <div class="cv-skill-group"><strong data-i18n="cv-sk-data">Datos &amp; BI:</strong> <span data-i18n="cv-sk-data-list">Excel Avanzado, Power Query, Pandas, NumPy, Tableau Desktop, Looker Studio, Google Apps Script.</span></div>
-            <div class="cv-skill-group"><strong data-i18n="cv-sk-auto">Automatización &amp; Cloud:</strong> <span data-i18n="cv-sk-auto-list">Playwright, Selenium, Docker, Coolify, Azure (App Service, Static Web Apps, SQL, OCR).</span></div>
-            <div class="cv-skill-group"><strong data-i18n="cv-sk-ai">IA &amp; LLMs:</strong> <span data-i18n="cv-sk-ai-list">Integración de APIs (Gemini, OpenAI), inferencia de modelos locales (Ollama, llama.cpp), metodologías SDD (Spec-Driven Development).</span></div>
-            <div class="cv-skill-group"><strong data-i18n="cv-sk-db">Bases de Datos:</strong> <span data-i18n="cv-sk-db-list">Oracle SQL, PostgreSQL, Azure SQL Database, SQLite.</span></div>
+            <div class="cv-skill-group"><strong data-i18n="cv-sk-dev">Desarrollo &amp; Backend:</strong> <span data-i18n="cv-sk-dev-list">Python, TypeScript, JavaScript, SQL, Node.js, React + Vite, Django, FastAPI, Streamlit.</span></div>
+            <div class="cv-skill-group"><strong data-i18n="cv-sk-data">Datos &amp; BI:</strong> <span data-i18n="cv-sk-data-list">Excel Avanzado, Power Query, Pandas, NumPy, Power BI, Tableau Desktop, Looker Studio, Google Apps Script.</span></div>
+            <div class="cv-skill-group"><strong data-i18n="cv-sk-auto">Automatización &amp; Cloud:</strong> <span data-i18n="cv-sk-auto-list">Playwright, Selenium, PyAutoGUI, Docker/Coolify, Azure (App Service, Static Web Apps, SQL, Blob, OCR).</span></div>
+            <div class="cv-skill-group"><strong data-i18n="cv-sk-ai">IA &amp; LLMs:</strong> <span data-i18n="cv-sk-ai-list">APIs (Gemini, OpenAI, Anthropic), inferencia local (Ollama, llama.cpp), SDD (Spec-Driven Development).</span></div>
+            <div class="cv-skill-group"><strong data-i18n="cv-sk-db">Bases de Datos &amp; ERP:</strong> <span data-i18n="cv-sk-db-list">Oracle SQL, PostgreSQL, Azure SQL, SQLite, RAFAM, SISER, Onvio, Bejerman, Finnegans, SAGEX3.</span></div>
           </section>
 
           <section class="cv-section">
@@ -547,9 +559,7 @@
           <section class="cv-section">
             <h2 data-i18n="cv-avail-title">Disponibilidad</h2>
             <ul class="cv-exp-list" style="margin-bottom:0">
-              <li data-i18n="cv-avail-projects">Proyectos puntuales</li>
-              <li data-i18n="cv-avail-tasks">Trabajo por tareas</li>
-              <li data-i18n="cv-avail-freelance">Freelance</li>
+              <li data-i18n="cv-avail-projects">Proyectos puntuales, trabajo por tareas o freelance</li>
             </ul>
             <p class="cv-exp-desc" style="margin-top:6px;color:var(--text-soft)" data-i18n="cv-avail-note">No full-time.</p>
           </section>
@@ -580,25 +590,26 @@
         'cv-title': 'Gabriel H. Quiroga — CV',
         'cv-subtitle': 'Transformo datos en información útil. Automatización, integración y soluciones a medida.',
         'cv-profile-title': 'Perfil Profesional',
-        'cv-profile': 'Estudiante de Contador Público con experiencia en programación, automatización de procesos y análisis de datos. Trabajo con estudios contables, startups, municipios y PyMEs transformando datos desordenados en información útil — ya sea integrando sistemas, automatizando tareas diarias o construyendo herramientas a medida. Entiendo el proceso de negocio y sé cómo llevarlo a código.',
+        'cv-profile': 'Estudiante avanzado de Contador Público, con experiencia en gestión tributaria municipal desde 2022 y en automatización contable-fiscal, auditoría y desarrollo con IA desde 2024. Trabajo con estudios contables, startups, municipios y PyMEs: integro sistemas, automatizo tareas y construyo herramientas a medida. Entiendo el proceso de negocio y sé cómo llevarlo a código.',
         'cv-skills-title': 'Habilidades Técnicas',
         'cv-sk-dev': 'Desarrollo & Backend:',
-        'cv-sk-dev-list': 'Python, JavaScript, SQL, Node.js, React + Vite, Django, FastAPI, Streamlit.',
+        'cv-sk-dev-list': 'Python, TypeScript, JavaScript, SQL, Node.js, React + Vite, Django, FastAPI, Streamlit.',
         'cv-sk-data': 'Datos & BI:',
-        'cv-sk-data-list': 'Excel Avanzado, Power Query, Pandas, NumPy, Tableau Desktop, Looker Studio, Google Apps Script.',
+        'cv-sk-data-list': 'Excel Avanzado, Power Query, Pandas, NumPy, Power BI, Tableau Desktop, Looker Studio, Google Apps Script.',
         'cv-sk-auto': 'Automatización & Cloud:',
-        'cv-sk-auto-list': 'Playwright, Selenium, Docker, Coolify, Azure (App Service, Static Web Apps, SQL, OCR).',
+        'cv-sk-auto-list': 'Playwright, Selenium, PyAutoGUI, Docker/Coolify, Azure (App Service, Static Web Apps, SQL, Blob, OCR).',
         'cv-sk-ai': 'IA & LLMs:',
-        'cv-sk-ai-list': 'Integración de APIs (Gemini, OpenAI), inferencia de modelos locales (Ollama, llama.cpp), metodologías SDD (Spec-Driven Development).',
-        'cv-sk-db': 'Bases de Datos:',
-        'cv-sk-db-list': 'Oracle SQL, PostgreSQL, Azure SQL Database, SQLite.',
+        'cv-sk-ai-list': 'APIs (Gemini, OpenAI, Anthropic), inferencia local (Ollama, llama.cpp), SDD (Spec-Driven Development).',
+        'cv-sk-db': 'Bases de Datos & ERP:',
+        'cv-sk-db-list': 'Oracle SQL, PostgreSQL, Azure SQL, SQLite, RAFAM, SISER, Onvio, Bejerman, Finnegans, SAGEX3.',
         'cv-exp-title': 'Experiencia Laboral',
-        'cv-exp-1-company': 'Agentia',
+        'cv-exp-1-company': 'AgentIA',
         'cv-exp-1-date': 'Sept. 2024 — Actualidad',
-        'cv-exp-1-role': 'Programador y Auditor Externo',
-        'cv-exp-1-a': 'Automatización de procesos contables, extracción de datos (RPA) y clasificación de transacciones mediante ML, IA e Inferencia estadística.',
-        'cv-exp-1-b': 'Desarrollo e implementación de herramientas con IA para la optimización integral de auditorías externas.',
-        'cv-exp-1-c': 'Creación de soluciones eficientes que fusionan contabilidad y desarrollo de software para la gestión financiera.',
+        'cv-exp-1-role': 'Programador & Asistente de Auditoría',
+        'cv-exp-1-a': 'Automatización contable-fiscal con bots RPA contra ARCA (DDJJ, VEP, SIFERE, padrones) y pipelines de conciliación.',
+        'cv-exp-1-b': 'Desarrollo de plataformas con SDD e IA: frontend Vite + React, backend FastAPI + SQLAlchemy + Pydantic, con SOLID y KISS.',
+        'cv-exp-1-c': 'Extracción y clasificación de extractos bancarios y facturas; exportación de asientos a Onvio, Finnegans y Bejerman.',
+        'cv-exp-1-d': 'Asistencia en auditorías externas: revisión de estados contables, ajuste por inflación, conciliaciones y cruce de datos con Audit Data Analytics (ADA).',
         'cv-exp-2-company': 'Municipalidad de Hurlingham — Dir. Gral. de Ingresos Públicos',
         'cv-exp-2-date': 'Jun. 2022 — Actualidad',
         'cv-exp-2-role': 'Empleado Administrativo',
@@ -608,12 +619,13 @@
         'cv-exp-2-d': 'Liquidación de tasas municipales, procesamiento de retenciones ARBA y gestión diaria de cuentas corrientes tributarias.',
         'cv-exp-2-role2': 'Consultor Externo ERP y Datos',
         'cv-exp-2-date3': 'Sept. 2024 — Actualidad',
-        'cv-exp-2-continuity': 'Continuidad de las mismas funciones bajo modalidad contractual externa y trabajo remoto.',
+        'cv-exp-2-e': 'Análisis de datos tributarios con SQL sobre Oracle (RAFAM) y Python: cruce con ARCA, ARBA, bancos y Mercado Pago.',
+        'cv-exp-2-f': 'Informes y planillas para control de gestión: tasas municipales, fiscalización, planes de pago y cuenta corriente.',
         'cv-exp-2-date2': 'Jun. 2022 — Sept. 2024',
         'cv-exp-3-company': 'CETEC-19 — Universidad Nacional de Moreno',
         'cv-exp-3-date': '2020 — 2021',
         'cv-exp-3-role': 'Data Entry & Soporte',
-        'cv-exp-3-desc': 'Registro y análisis de asistencia en Excel para el sistema de seguimiento de contactos estrechos.',
+        'cv-exp-3-desc': 'Desarrollo del sistema de seguimiento en Google Sheets + Apps Script (JS): 12 planillas, buscador por DNI y certificados.',
         'cv-method-title': 'Metodologías de Trabajo',
         'cv-method-1-label': 'TDD:',
         'cv-method-1': 'Tests antes del código. Cobertura y regresión automatizadas.',
@@ -630,9 +642,7 @@
         'cv-edu-1-detail': ' — Estudiante avanzado. Universidad Nacional de Moreno.',
         'cv-edu-2-degree': 'Bachiller en Economía y Administración',
         'cv-avail-title': 'Disponibilidad',
-        'cv-avail-projects': 'Proyectos puntuales',
-        'cv-avail-tasks': 'Trabajo por tareas',
-        'cv-avail-freelance': 'Freelance',
+        'cv-avail-projects': 'Proyectos puntuales, trabajo por tareas o freelance',
         'cv-avail-note': 'No full-time.',
         'cv-back': 'Volver al portafolio',
         'cv-print': 'Imprimir / Guardar PDF',
@@ -642,25 +652,26 @@
         'cv-title': 'Gabriel H. Quiroga — Résumé',
         'cv-subtitle': 'Turning messy data into useful information. Automation, integration, and custom solutions.',
         'cv-profile-title': 'Professional Profile',
-        'cv-profile': 'Public Accounting student with hands-on experience in programming, process automation, and data analysis. I work with accounting firms, startups, local governments, and SMEs — turning messy data into useful information by integrating systems, automating daily tasks, and building custom tools. I speak both business and code.',
+        'cv-profile': 'Advanced Public Accounting student with experience in municipal tax management since 2022 and in accounting-tax automation, audit, and AI development since 2024. I work with accounting firms, startups, local governments, and SMEs: integrating systems, automating tasks, and building custom tools. I speak both business and code.',
         'cv-skills-title': 'Technical Skills',
         'cv-sk-dev': 'Development & Backend:',
-        'cv-sk-dev-list': 'Python, JavaScript, SQL, Node.js, React + Vite, Django, FastAPI, Streamlit.',
+        'cv-sk-dev-list': 'Python, TypeScript, JavaScript, SQL, Node.js, React + Vite, Django, FastAPI, Streamlit.',
         'cv-sk-data': 'Data & BI:',
-        'cv-sk-data-list': 'Advanced Excel, Power Query, Pandas, NumPy, Tableau Desktop, Looker Studio, Google Apps Script.',
+        'cv-sk-data-list': 'Advanced Excel, Power Query, Pandas, NumPy, Power BI, Tableau Desktop, Looker Studio, Google Apps Script.',
         'cv-sk-auto': 'Automation & Cloud:',
-        'cv-sk-auto-list': 'Playwright, Selenium, Docker, Coolify, Azure (App Service, Static Web Apps, SQL, OCR).',
+        'cv-sk-auto-list': 'Playwright, Selenium, PyAutoGUI, Docker/Coolify, Azure (App Service, Static Web Apps, SQL, Blob, OCR).',
         'cv-sk-ai': 'AI & LLMs:',
-        'cv-sk-ai-list': 'API integration (Gemini, OpenAI), local model inference (Ollama, llama.cpp), SDD (Spec-Driven Development) methodologies.',
-        'cv-sk-db': 'Databases:',
-        'cv-sk-db-list': 'Oracle SQL, PostgreSQL, Azure SQL Database, SQLite.',
+        'cv-sk-ai-list': 'APIs (Gemini, OpenAI, Anthropic), local inference (Ollama, llama.cpp), SDD (Spec-Driven Development).',
+        'cv-sk-db': 'Databases & ERP:',
+        'cv-sk-db-list': 'Oracle SQL, PostgreSQL, Azure SQL, SQLite, RAFAM, SISER, Onvio, Bejerman, Finnegans, SAGEX3.',
         'cv-exp-title': 'Work Experience',
-        'cv-exp-1-company': 'Agentia',
+        'cv-exp-1-company': 'AgentIA',
         'cv-exp-1-date': 'Sep. 2024 — Present',
-        'cv-exp-1-role': 'Programmer & External Auditor',
-        'cv-exp-1-a': 'Automation of accounting processes, data extraction (RPA), and transaction classification using ML, AI, and statistical inference.',
-        'cv-exp-1-b': 'Development and implementation of AI-powered tools for comprehensive external audit optimization.',
-        'cv-exp-1-c': 'Creation of efficient solutions merging accounting and software development for financial management.',
+        'cv-exp-1-role': 'Programmer & Audit Assistant',
+        'cv-exp-1-a': 'Accounting-tax automation with RPA bots for ARCA (DDJJ, VEP, SIFERE, padrones) and reconciliation pipelines.',
+        'cv-exp-1-b': 'Built platforms with SDD and AI: Vite + React frontend, FastAPI + SQLAlchemy + Pydantic backend, applying SOLID and KISS.',
+        'cv-exp-1-c': 'Extraction and classification of bank statements and invoices; journal entry export to Onvio, Finnegans, and Bejerman.',
+        'cv-exp-1-d': 'Assisted external audits: reviewed financial statements, inflation adjustments, and reconciliations, and cross-checked accounting and tax data with Audit Data Analytics (ADA).',
         'cv-exp-2-company': 'Municipality of Hurlingham — Public Revenue Office',
         'cv-exp-2-date': 'Jun. 2022 — Present',
         'cv-exp-2-role': 'Administrative Employee',
@@ -670,12 +681,13 @@
         'cv-exp-2-d': 'Municipal tax settlement, ARBA withholding processing, and daily tax account management.',
         'cv-exp-2-role2': 'External ERP & Data Consultant',
         'cv-exp-2-date3': 'Sep. 2024 — Present',
-        'cv-exp-2-continuity': 'Continuity of the same responsibilities under an external contractual modality and remote work.',
+        'cv-exp-2-e': 'Tax data analysis with SQL on Oracle (RAFAM) and Python: cross-checking with ARCA, ARBA, banks, and Mercado Pago.',
+        'cv-exp-2-f': 'Reports and spreadsheets for management control: municipal taxes, tax inspection, payment plans, and current accounts.',
         'cv-exp-2-date2': 'Jun. 2022 — Sep. 2024',
         'cv-exp-3-company': 'CETEC-19 (National University of Moreno)',
         'cv-exp-3-date': '2020 — 2021',
         'cv-exp-3-role': 'Data Entry & Support',
-        'cv-exp-3-desc': 'Attendance recording and analysis in Excel for the close-contact tracking system.',
+        'cv-exp-3-desc': 'Built the tracking system in Google Sheets + Apps Script (JS): 12 follow-up sheets, DNI search and certificates.',
         'cv-method-title': 'Work Methodology',
         'cv-method-1-label': 'TDD:',
         'cv-method-1': 'Tests before code. Automated coverage and regression.',
@@ -692,9 +704,7 @@
         'cv-edu-1-detail': ' — Advanced student. National University of Moreno.',
         'cv-edu-2-degree': 'High School Degree in Economics & Administration',
         'cv-avail-title': 'Availability',
-        'cv-avail-projects': 'Project-based work',
-        'cv-avail-tasks': 'Task-based work',
-        'cv-avail-freelance': 'Freelance',
+        'cv-avail-projects': 'Project-based, task-based or freelance work',
         'cv-avail-note': 'No full-time.',
         'cv-back': 'Back to portfolio',
         'cv-print': 'Print / Save as PDF',
