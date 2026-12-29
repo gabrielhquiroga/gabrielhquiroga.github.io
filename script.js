@@ -1,311 +1,139 @@
 /**
  * Gabriel H. Quiroga — Portfolio Scripts
+ * KISS: every feature is an enhancement. Without JS the site is fully readable.
  */
 
 (function () {
   'use strict';
 
-  // Safe localStorage wrapper (handles file:// and private mode)
+  var dict = window.translations || { es: {}, en: {} };
+  var currentLang = 'es';
+
   function store() {
-    try {
-      return window.localStorage || null;
-    } catch (e) {
-      return null;
-    }
+    try { return window.localStorage || null; } catch (e) { return null; }
   }
 
-  // --- Fade-in Sections on Scroll ---
-  function initFadeSections() {
-    const sections = document.querySelectorAll('.fade-section');
-    if (!sections.length) return;
+  function reducedMotion() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
 
-    if (!('IntersectionObserver' in window)) {
-      sections.forEach(function (el) { el.classList.add('visible'); });
-      return;
+  // --- i18n ---
+  function applyLang(lang) {
+    currentLang = lang === 'en' ? 'en' : 'es';
+    var d = dict[currentLang] || dict.es;
+
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (d[key] !== undefined) el.innerHTML = d[key];
+    });
+
+    // Native tooltips for stack chips (no custom JS tooltips)
+    document.querySelectorAll('[data-desc-es]').forEach(function (el) {
+      el.title = currentLang === 'en'
+        ? (el.getAttribute('data-desc-en') || '')
+        : (el.getAttribute('data-desc-es') || '');
+    });
+
+    document.documentElement.lang = currentLang;
+
+    var langBtn = document.getElementById('lang-toggle');
+    if (langBtn) {
+      langBtn.setAttribute('aria-label', currentLang === 'es' ? 'Switch to English' : 'Cambiar a español');
+    }
+    var themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-label', currentLang === 'es' ? 'Cambiar tema' : 'Toggle theme');
     }
 
-    const observer = new IntersectionObserver(function (entries) {
+    document.dispatchEvent(new CustomEvent('languagechange', { detail: { lang: currentLang } }));
+  }
+
+  function initLangToggle() {
+    var btn = document.getElementById('lang-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      applyLang(currentLang === 'es' ? 'en' : 'es');
+      var s = store();
+      if (s) { try { s.setItem('lang', currentLang); } catch (e) { /* ignore */ } }
+    });
+  }
+
+  // --- Theme ---
+  function initThemeToggle() {
+    var btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var root = document.documentElement;
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      var s = store();
+      if (s) { try { s.setItem('theme', next); } catch (e) { /* ignore */ } }
+    });
+  }
+
+  // --- Typewriter (hero) ---
+  var typeTimer = null;
+  function runTypewriter() {
+    var tw = document.querySelector('.typewriter');
+    if (!tw) return;
+    var text = tw.getAttribute('data-text') || '';
+    if (typeTimer) { clearInterval(typeTimer); typeTimer = null; }
+    if (reducedMotion()) { tw.textContent = text; tw.classList.add('done'); return; }
+    tw.textContent = '';
+    tw.classList.remove('done');
+    var i = 0;
+    typeTimer = setInterval(function () {
+      tw.textContent += text.charAt(i);
+      i += 1;
+      if (i >= text.length) {
+        clearInterval(typeTimer);
+        typeTimer = null;
+        tw.classList.add('done');
+      }
+    }, 65);
+  }
+
+  // --- Reveal on scroll (enhancement only) ---
+  function initReveals() {
+    var els = document.querySelectorAll('.reveal');
+    if (!els.length) return;
+    if (reducedMotion() || !('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('visible'); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
-
-    sections.forEach(function (el) { observer.observe(el); });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (el) { observer.observe(el); });
   }
 
-  // --- Smooth Scroll for Anchor Links ---
-  function initSmoothScroll() {
-    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-      anchor.addEventListener('click', function (e) {
-        const targetId = this.getAttribute('href');
-        if (targetId === '#') return;
-
-        const target = document.querySelector(targetId);
-        if (!target) return;
-
-        e.preventDefault();
-        target.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start',
-        });
-      });
-    });
-  }
-
-  // --- Typewriter Effect ---
-  function initTypewriter() {
-    const typewriter = document.querySelector('.typewriter');
-    if (!typewriter) return;
-    
-    const text = typewriter.dataset.text;
-    let index = 0;
-    
-    function type() {
-      if (index < text.length) {
-        typewriter.textContent += text.charAt(index);
-        index++;
-        setTimeout(type, 100);
-      }
-    }
-    
-    type();
-  }
-
-  // --- Years Counter (experience section) ---
-  function initYearsCounter() {
-    var counter = document.querySelector('.exp-years-number');
-    if (!counter) return;
-
-    // Dynamic: started 2020
-    var total = new Date().getFullYear() - 2020;
-
-    if (!('IntersectionObserver' in window)) {
-      counter.textContent = total;
-      return;
-    }
-
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          var current = 0;
-          var increment = total / 30;
-          var timer = setInterval(function () {
-            current += increment;
-            if (current >= total) {
-              counter.textContent = total;
-              clearInterval(timer);
-            } else {
-              counter.textContent = Math.floor(current);
-            }
-          }, 40);
-          observer.unobserve(counter);
-        }
-      });
-    }, { threshold: 0.5 });
-
-    observer.observe(counter);
-  }
-  function initStackAnimation() {
-    const categories = document.querySelectorAll('.stack-category');
-    if (!categories.length) return;
-    
-    const observerOptions = {
-      threshold: 0.3
-    };
-    
-    const observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          const items = entry.target.querySelectorAll('.stack-item');
-          items.forEach(function (item, index) {
-            setTimeout(function () {
-              item.classList.add('visible');
-            }, index * 50);
-          });
-          observer.unobserve(entry.target);
-        }
-      });
-    }, observerOptions);
-    
-    categories.forEach(function (cat) {
-      observer.observe(cat);
-    });
-  }
-
-  // --- Theme Toggle (browser preference aware) ---
-  function initThemeToggle() {
-    const toggle = document.getElementById('theme-toggle');
-    if (!toggle) return;
-
-    const html = document.documentElement;
-    const ls = store();
-    const saved = ls ? ls.getItem('theme') : null;
-
-    function applyTheme(theme) {
-      html.setAttribute('data-theme', theme);
-    }
-
-    // Priority: saved preference > OS preference > light
-    if (saved) {
-      applyTheme(saved);
-    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      applyTheme('dark');
-    } else {
-      applyTheme('light');
-    }
-
-    // Listen for OS theme changes (only when no manual override)
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-      var ls2 = store();
-      if (!ls2 || !ls2.getItem('theme')) {
-        applyTheme(e.matches ? 'dark' : 'light');
-      }
-    });
-
-    toggle.addEventListener('click', function () {
-      const current = html.getAttribute('data-theme');
-      const next = current === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
-      var ls3 = store();
-      if (ls3) ls3.setItem('theme', next);
-    });
-  }
-
-  // --- Problem Cards: expand on click ---
-  function initProblemCards() {
-    if (typeof translations === 'undefined') return;
-    const items = document.querySelectorAll('.problems li');
-    if (!items.length) return;
-
-    var lang = document.documentElement.getAttribute('lang') || 'es';
-
-    items.forEach(function (item) {
-      var hint = document.createElement('span');
-      hint.className = 'problem-hint';
-      var key = 'hint-' + item.getAttribute('data-i18n');
-      hint.setAttribute('data-i18n', key);
-      hint.innerHTML = (translations[lang] && translations[lang][key]) || '';
-      item.appendChild(hint);
-
-      item.addEventListener('click', function () {
-        var wasOpen = item.classList.contains('open');
-        items.forEach(function (el) { el.classList.remove('open'); });
-        if (!wasOpen) item.classList.add('open');
-      });
-    });
-  }
-
-  // --- Language Toggle & Detection ---
-  function initLanguage() {
-    var toggle = document.getElementById('lang-toggle');
-    if (!toggle) return;
-
-    var html = document.documentElement;
-    var ls = store();
-    var saved = ls ? ls.getItem('lang') : null;
-
-    // Determine initial language: saved > browser > es
-    var lang;
-    if (saved) {
-      lang = saved;
-    } else {
-      var browserLang = (navigator.language || navigator.userLanguage || '').slice(0, 2);
-      lang = browserLang === 'en' ? 'en' : 'es';
-      if (ls) ls.setItem('lang', lang);
-    }
-
-    function applyLang(lang) {
-      if (typeof translations === 'undefined') return;
-      html.setAttribute('lang', lang);
-      // Update all data-i18n elements
-      document.querySelectorAll('[data-i18n]').forEach(function (el) {
-        var key = el.getAttribute('data-i18n');
-        if (translations[lang] && translations[lang][key] !== undefined) {
-          var val = translations[lang][key];
-          var hasChildren = el.querySelector('*');
-          if (!hasChildren) {
-            // No child elements: safe innerHTML (handles <br>, &amp;, etc.)
-            el.innerHTML = val;
-          } else {
-            // Has children (hints, icons, etc.): update only text nodes
-            var hasText = false;
-            el.childNodes.forEach(function (node) {
-              if (node.nodeType === 3 && node.textContent.trim()) {
-                node.textContent = val;
-                hasText = true;
-              }
-            });
-            // If no text node was updated (e.g. section containers),
-            // only the aria-label below is applied — correct behavior
-          }
-          // Always update aria-label
-          el.setAttribute('aria-label', val);
-        }
-      });
-      // Update tech tooltips
-      document.querySelectorAll('.stack-item').forEach(function (el) {
-        var desc = el.getAttribute('data-desc-' + lang);
-        if (desc) {
-          el.setAttribute('data-desc', desc);
-        }
-      });
-      // Update lang toggle label
-      toggle.textContent = translations[lang]['lang-toggle'] || (lang === 'es' ? 'EN' : 'ES');
-      // Recreate Lucide icons
-      if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
-      }
-      // Handle hero-title specially (has child <em> element — overwrites text-node update from general loop)
-      var heroTitle = document.querySelector('[data-i18n="hero-title"]');
-      if (heroTitle && translations[lang] && translations[lang]['hero-title']) {
-        heroTitle.innerHTML = translations[lang]['hero-title'];
-      }
-
-      // Re-init typewriter with current language text
-      var tw = document.querySelector('.typewriter');
-      if (tw) {
-        tw.textContent = '';
-        var typeText = lang === 'en' ? 'where they need to be' : 'donde tienen que estar';
-        tw.dataset.text = typeText;
-        (function type(index) {
-          if (index < typeText.length) {
-            tw.textContent += typeText.charAt(index);
-            setTimeout(type, 100, index + 1);
-          }
-        })(0);
-      }
-    }
-
-    applyLang(lang);
-
-    toggle.addEventListener('click', function () {
-      var current = html.getAttribute('lang');
-      var next = current === 'es' ? 'en' : 'es';
-      var ls4 = store();
-      if (ls4) ls4.setItem('lang', next);
-      applyLang(next);
-    });
-  }
-
-  // --- Initialize Lucide Icons ---
-  function initLucide() {
-    if (typeof lucide !== 'undefined') {
-      lucide.createIcons();
-    }
-  }
-
-  // --- Initialize ---
-  document.addEventListener('DOMContentLoaded', function () {
-    initLucide();
-    initFadeSections();
-    initSmoothScroll();
+  // --- Boot ---
+  function init() {
     initThemeToggle();
-    initLanguage();
-    initYearsCounter();
-    initStackAnimation();
-    initProblemCards();
-  });
+    initLangToggle();
+
+    var s = store();
+    var savedLang = null;
+    if (s) { try { savedLang = s.getItem('lang'); } catch (e) { /* ignore */ } }
+    if (savedLang === 'en' || savedLang === 'es') {
+      applyLang(savedLang); // also dispatches languagechange -> typewriter starts
+    } else {
+      document.dispatchEvent(new CustomEvent('languagechange', { detail: { lang: 'es' } }));
+    }
+
+    initReveals();
+  }
+
+  document.addEventListener('languagechange', runTypewriter);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();
